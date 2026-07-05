@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hong Kong — City of a Thousand Neon Nights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;600;800;900&family=Literata:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --color-harbor:  #0B1F2A;  /* Victoria Harbour at dusk */
+    --color-magenta: #FF2E88;  /* Nathan Road neon glow */
+    --color-cyan:    #29FFEA;  /* cyan neon tube glow */
+    --color-concrete:#B8B2A7;  /* weathered high-rise concrete */
+    --color-lantern: #FFB238;  /* night-market lantern amber */
+    --color-ink:     #060E14;
+
+    --font-display: 'Big Shoulders Display', sans-serif;
+    --font-body: 'Literata', serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+
+    --text-xs: 0.72rem;
+    --text-sm: 0.9rem;
+    --text-base: 1.05rem;
+    --text-lg: 1.4rem;
+    --text-xl: 2.2rem;
+    --text-2xl: 4rem;
+    --text-3xl: clamp(4rem, 16vw, 11rem);
+
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 2.25rem;
+    --space-lg: 4.5rem;
+    --space-xl: 9rem;
+
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration-fast: 220ms;
+    --duration-slow: 900ms;
+  }
+
+  *,*::before,*::after{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--color-ink);
+    color: var(--color-concrete);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1,h2,h3{ font-family: var(--font-display); margin:0; }
+  p{ margin:0; }
+  a{ color: inherit; }
+
+  /* film-grain overlay, entire page */
+  .grain{
+    position: fixed; inset:0; z-index: 500; pointer-events:none;
+    opacity: 0.05; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ================= HERO ================= */
+  .hero{
+    position: relative;
+    height: 100svh;
+    min-height: 560px;
+    background: linear-gradient(to top, var(--color-harbor) 0%, #142c3a 55%, #1c3a49 100%);
+    overflow: hidden;
+    display: grid;
+  }
+  .hero canvas{
+    position:absolute; inset:0; width:100%; height:100%; display:block;
+  }
+  .hero::after{
+    content:'';
+    position:absolute; inset:0;
+    background: linear-gradient(to top, var(--color-ink) 0%, transparent 46%);
+    pointer-events:none;
+  }
+  .hero__frame{
+    position: relative; z-index: 2;
+    align-self: end;
+    padding: var(--space-md) var(--space-md) var(--space-lg);
+    display: flex; flex-direction: column; gap: var(--space-xs);
+  }
+  .hero__eyebrow{
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-cyan);
+  }
+  .hero__title{
+    font-weight: 900;
+    font-size: var(--text-3xl);
+    line-height: 0.82;
+    letter-spacing: -0.02em;
+    color: #f4f1ea;
+    text-shadow:
+      0 0 6px rgba(255,46,136,0.85),
+      0 0 18px rgba(255,46,136,0.55),
+      0 0 40px rgba(41,255,234,0.35);
+    animation: neon-flicker 5.5s infinite;
+  }
+  @keyframes neon-flicker{
+    0%, 3%, 6%, 100%{ opacity: 1; }
+    4%{ opacity: 0.55; }
+    5%{ opacity: 0.92; }
+    41%{ opacity: 1; }
+    42%{ opacity: 0.7; }
+    43%{ opacity: 1; }
+    77%{ opacity: 0.85; }
+    78%{ opacity: 1; }
+  }
+  .hero__sub{
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: var(--text-lg);
+    color: var(--color-concrete);
+    max-width: 34ch;
+  }
+
+  /* ================= ABOUT ================= */
+  .about{
+    display: grid;
+    gap: var(--space-md);
+    padding: var(--space-xl) var(--space-md);
+    background: var(--color-ink);
+  }
+  .about__stats{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+  .stat__num{
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--text-2xl);
+    color: var(--color-lantern);
+    line-height: 1;
+  }
+  .stat__label{
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-concrete);
+    opacity: 0.75;
+  }
+  .about__copy h2{
+    font-size: var(--text-xl);
+    color: #f4f1ea;
+    margin-bottom: var(--space-sm);
+    max-width: 16ch;
+  }
+  .about__copy p{
+    max-width: 56ch;
+    color: var(--color-concrete);
+    opacity: 0.9;
+  }
+  .about__copy p + p{ margin-top: var(--space-sm); }
+
+  /* ================= GRID ================= */
+  .section-head{
+    padding: 0 var(--space-md);
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: var(--space-sm); flex-wrap: wrap;
+    margin-bottom: var(--space-sm);
+  }
+  .section-head h2{
+    font-size: var(--text-xl);
+    color: #f4f1ea;
+  }
+  .section-head span{
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-cyan);
+    letter-spacing: 0.08em;
+  }
+
+  .grid{
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--space-sm);
+    padding: var(--space-lg) var(--space-md);
+  }
+  .card{
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    min-height: 220px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: var(--space-sm);
+    isolation: isolate;
+    transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+  }
+  .card:hover{ transform: scale(1.015); box-shadow: 0 18px 40px rgba(0,0,0,0.45); }
+  .card::before{
+    content:''; position:absolute; inset:0; z-index:-1;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(0,0,0,0.55) 0 6px, transparent 6px 26px),
+      repeating-linear-gradient(90deg, var(--tint, var(--color-lantern)) 0 3px, transparent 3px 34px),
+      linear-gradient(160deg, var(--color-harbor), #1c3a49);
+    background-blend-mode: overlay, screen, normal;
+    opacity: 0.9;
+  }
+  .card__district{
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--text-xl);
+    color: #f4f1ea;
+    line-height: 0.95;
+  }
+  .card__desc{ font-size: var(--text-sm); color: var(--color-concrete); margin-top: 6px; max-width: 30ch; }
+  .card__detail{
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-cyan);
+    margin-top: var(--space-xs);
+    letter-spacing: 0.05em;
+  }
+  .card:nth-child(1){ grid-column: span 4; --tint: var(--color-magenta); }
+  .card:nth-child(2){ grid-column: span 2; --tint: var(--color-cyan); }
+  .card:nth-child(3){ grid-column: span 2; --tint: var(--color-lantern); }
+  .card:nth-child(4){ grid-column: span 2; --tint: var(--color-magenta); }
+  .card:nth-child(5){ grid-column: span 3; --tint: var(--color-cyan); }
+  .card:nth-child(6){ grid-column: span 3; --tint: var(--color-lantern); }
+
+  /* ================= STRIP (neon marquee) ================= */
+  .strip{
+    border-top: 1px solid rgba(184,178,167,0.15);
+    border-bottom: 1px solid rgba(184,178,167,0.15);
+    overflow: hidden;
+    padding: var(--space-md) 0;
+    background: #0d1a22;
+  }
+  .strip__track{
+    display: flex;
+    width: max-content;
+    gap: var(--space-lg);
+    animation: marquee 32s linear infinite;
+  }
+  .strip__item{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-xl);
+    white-space: nowrap;
+    display: flex; align-items: center; gap: var(--space-sm);
+  }
+  .strip__item i{
+    font-style: normal; font-family: var(--font-mono); font-size: var(--text-xs);
+    color: var(--color-cyan); opacity: 0.7;
+  }
+  .strip__item:nth-child(4n+1){ color: var(--color-magenta); text-shadow: 0 0 14px rgba(255,46,136,0.55); }
+  .strip__item:nth-child(4n+2){ color: var(--color-cyan); text-shadow: 0 0 14px rgba(41,255,234,0.45); }
+  .strip__item:nth-child(4n+3){ color: var(--color-lantern); text-shadow: 0 0 14px rgba(255,178,56,0.45); }
+  .strip__item:nth-child(4n+4){ color: var(--color-concrete); }
+  @keyframes marquee{
+    from{ transform: translateX(0); }
+    to{ transform: translateX(-50%); }
+  }
+
+  /* ================= FOOTER ================= */
+  footer{
+    padding: var(--space-xl) var(--space-md) var(--space-lg);
+    display: flex; flex-direction: column; gap: var(--space-md);
+  }
+  .footer__coords{
+    font-family: var(--font-mono);
+    font-size: clamp(1.6rem, 6vw, 3rem);
+    color: var(--color-lantern);
+    letter-spacing: 0.02em;
+  }
+  .footer__nav{
+    display: flex; gap: var(--space-md); flex-wrap: wrap;
+    font-family: var(--font-mono); font-size: var(--text-xs);
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .footer__nav a{ text-decoration: none; color: var(--color-concrete); opacity: 0.8; }
+  .footer__nav a:hover{ color: var(--color-cyan); opacity: 1; }
+
+  /* ================= reveal utility ================= */
+  [data-reveal]{
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity var(--duration-slow) var(--ease-out),
+                transform var(--duration-slow) var(--ease-out);
+  }
+  [data-reveal].is-visible{ opacity: 1; transform: none; }
+
+  /* ================= responsive ================= */
+  @media (max-width: 900px){
+    .about{ grid-template-columns: 1fr; }
+    .about__stats{ grid-template-columns: repeat(2, 1fr); }
+    .grid{ grid-template-columns: repeat(2, 1fr); }
+    .card:nth-child(1),
+    .card:nth-child(2),
+    .card:nth-child(3),
+    .card:nth-child(4),
+    .card:nth-child(5),
+    .card:nth-child(6){ grid-column: span 2; }
+  }
+  @media (max-width: 560px){
+    .grid{ grid-template-columns: 1fr; padding: var(--space-md) var(--space-sm); }
+    .card:nth-child(1),
+    .card:nth-child(2),
+    .card:nth-child(3),
+    .card:nth-child(4),
+    .card:nth-child(5),
+    .card:nth-child(6){ grid-column: span 1; }
+    .hero__frame{ padding: var(--space-sm); }
+    .about, footer{ padding-left: var(--space-sm); padding-right: var(--space-sm); }
+    .section-head{ padding-left: var(--space-sm); padding-right: var(--space-sm); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    .hero__title{ animation: none; opacity: 1; }
+    .strip__track{ animation: none; }
+    [data-reveal], [data-reveal].is-visible{ opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="grain"></div>
+
+  <section class="hero">
+    <canvas id="skyline"></canvas>
+    <div class="hero__frame">
+      <span class="hero__eyebrow">22.3193° N · 114.1694° E · Special Administrative Region</span>
+      <h1 class="hero__title">HONG KONG</h1>
+      <p class="hero__sub">Where the mountains meet the neon and the harbour never sleeps.</p>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="about__stats">
+      <div data-reveal>
+        <div class="stat__num" data-count="7.5">0</div>
+        <div class="stat__label">Million residents</div>
+      </div>
+      <div data-reveal>
+        <div class="stat__num" data-count="1800">0</div>
+        <div class="stat__label">Skyscrapers — the world's tallest skyline</div>
+      </div>
+      <div data-reveal>
+        <div class="stat__num" data-count="263">0</div>
+        <div class="stat__label">Islands</div>
+      </div>
+      <div data-reveal>
+        <div class="stat__num" data-count="18">0</div>
+        <div class="stat__label">Districts</div>
+      </div>
+    </div>
+    <div class="about__copy" data-reveal>
+      <h2>A city stacked eleven storeys deep in light</h2>
+      <p>Hong Kong builds up because it has nowhere left to build out — mountains on one side, harbour on the other, and seven and a half million people wedged in between. The result is the densest, most vertical skyline on earth, lit end to end with the pink and cyan glow of a thousand shopfronts.</p>
+      <p>This guide walks the districts worth getting lost in — from the trading-floor towers of Central to the stilt houses of Tai O — for anyone with a camera, a curiosity, and comfortable shoes.</p>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <h2>Six Districts, One City</h2>
+    <span>Scroll →</span>
+  </div>
+  <section class="grid">
+    <article class="card" data-reveal>
+      <div class="card__district">Central</div>
+      <p class="card__desc">Glass towers, trading floors, the Star Ferry at dusk.</p>
+      <p class="card__detail">Est. financial core · IFC, 415m</p>
+    </article>
+    <article class="card" data-reveal>
+      <div class="card__district">Mong Kok</div>
+      <p class="card__desc">The densest neon shopping strip on the planet.</p>
+      <p class="card__detail">130,000 people / km²</p>
+    </article>
+    <article class="card" data-reveal>
+      <div class="card__district">Sham Shui Po</div>
+      <p class="card__desc">Electronics stalls, fabric markets, working-class grit.</p>
+      <p class="card__detail">Kowloon's oldest quarter</p>
+    </article>
+    <article class="card" data-reveal>
+      <div class="card__district">Tai O</div>
+      <p class="card__desc">Stilt houses over a tidal creek, salted fish drying in rows.</p>
+      <p class="card__detail">Fishing village · Lantau Island</p>
+    </article>
+    <article class="card" data-reveal>
+      <div class="card__district">Kennedy Town</div>
+      <p class="card__desc">Tram lines, harbour promenade, sunset over the strait.</p>
+      <p class="card__detail">Western terminus, Hong Kong Tramways</p>
+    </article>
+    <article class="card" data-reveal>
+      <div class="card__district">Wan Chai</div>
+      <p class="card__desc">Wet markets by day, neon nightlife by night.</p>
+      <p class="card__detail">Colonial facades meet karaoke bars</p>
+    </article>
+  </section>
+
+  <div class="strip">
+    <div class="strip__track" id="marquee"></div>
+  </div>
+
+  <footer>
+    <div class="footer__coords">22.3193°N, 114.1694°E</div>
+    <nav class="footer__nav">
+      <a href="#top">Top</a>
+      <a href="#">Districts</a>
+      <a href="#">Plan a Visit</a>
+      <a href="#">Contact</a>
+    </nav>
+  </footer>
+
+  <script>
+    // ---------- procedural skyline ----------
+    (function(){
+      const canvas = document.getElementById('skyline');
+      const ctx = canvas.getContext('2d');
+      const palette = {
+        harbor: '#0B1F2A',
+        concrete: '#20343f',
+        dark: '#0d1a22',
+        amber: '#FFB238',
+        cyan: '#29FFEA',
+        magenta: '#FF2E88'
+      };
+      let buildings = [];
+      let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resize(){
+        W = canvas.clientWidth; H = canvas.clientHeight;
+        canvas.width = W * dpr; canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        buildings = generateBuildings(W, H);
+      }
+
+      function generateBuildings(width, height){
+        const list = [];
+        let x = 0;
+        while (x < width){
+          const w = 16 + Math.random() * 42;
+          const h = height * (0.12 + Math.pow(Math.random(), 1.6) * 0.72);
+          const windows = [];
+          const cols = Math.max(2, Math.floor(w / 7));
+          const rows = Math.max(3, Math.floor(h / 11));
+          for (let r = 0; r < rows; r++){
+            for (let c = 0; c < cols; c++){
+              if (Math.random() < 0.42){
+                const roll = Math.random();
+                windows.push({
+                  r, c,
+                  color: roll < 0.08 ? palette.magenta : roll < 0.16 ? palette.cyan : palette.amber
+                });
+              }
+            }
+          }
+          list.push({ x, w, targetH: h, cols, rows, windows });
+          x += w + (Math.random() < 0.12 ? 3 : 1);
+        }
+        return list;
+      }
+
+      function drawFrame(progress){
+        ctx.clearRect(0, 0, W, H);
+        buildings.forEach((b, i) => {
+          const delay = i * 0.006;
+          const local = Math.max(0, Math.min(1, (progress - delay) / 0.6));
+          const h = b.targetH * local;
+          if (h <= 0) return;
+          const y = H - h;
+          ctx.fillStyle = i % 4 === 0 ? palette.concrete : palette.dark;
+          ctx.fillRect(b.x, y, b.w, h);
+          if (local > 0.85){
+            const cw = b.w / b.cols, rh = b.targetH / b.rows;
+            b.windows.forEach(win => {
+              const wy = H - (win.r + 1) * rh + 2;
+              if (wy < y) return;
+              const flick = win._flick || 1;
+              ctx.globalAlpha = 0.55 * flick;
+              ctx.fillStyle = win.color;
+              ctx.fillRect(b.x + win.c * cw + 1.5, wy, cw - 3, rh - 4);
+              ctx.globalAlpha = 1;
+            });
+          }
+        });
+      }
+
+      let progress = 0, rising = true;
+      function tick(){
+        if (rising){
+          progress += 0.01;
+          drawFrame(progress);
+          if (progress >= 1.6){ rising = false; drawFrame(1.6); startFlicker(); return; }
+          requestAnimationFrame(tick);
+        }
+      }
+
+      let flickerHandle = null;
+      function startFlicker(){
+        if (flickerHandle) return;
+        flickerHandle = setInterval(() => {
+          buildings.forEach(b => {
+            b.windows.forEach(w => { if (Math.random() < 0.04) w._flick = w._flick === 0.25 ? 1 : 0.25; });
+          });
+          drawFrame(1.6);
+        }, 550);
+      }
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.addEventListener('resize', () => { resize(); if (reduceMotion) drawFrame(1.6); });
+      resize();
+      if (reduceMotion) drawFrame(1.6); else requestAnimationFrame(tick);
+    })();
+
+    // ---------- reveal on scroll ----------
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting){
+          e.target.classList.add('is-visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+
+    // ---------- count-up stats ----------
+    const statObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        const target = parseFloat(el.dataset.count);
+        const isDecimal = String(target).includes('.');
+        const start = performance.now();
+        const dur = 1400;
+        function step(now){
+          const t = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const val = target * eased;
+          el.textContent = isDecimal ? val.toFixed(1) : Math.round(val).toLocaleString();
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+        statObserver.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('.stat__num').forEach(el => statObserver.observe(el));
+
+    // ---------- neon marquee ----------
+    const items = [
+      ['金龍 Golden Dragon', 'DIM SUM 24HR'],
+      ['蘭桂坊 Lan Kwai Fong', 'NIGHTLIFE'],
+      ['廟街 Temple Street', 'NIGHT MARKET'],
+      ['星光大道', 'AVENUE OF STARS'],
+      ['太平山頂', 'THE PEAK'],
+      ['天星小輪', 'STAR FERRY · SINCE 1888']
+    ];
+    const track = document.getElementById('marquee');
+    const html = items.map(([main, sub]) => `<span class="strip__item">${main}<i>${sub}</i></span>`).join('');
+    track.innerHTML = html + html;
+  </script>
+</body>
+</html>
